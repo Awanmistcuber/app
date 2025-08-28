@@ -188,6 +188,62 @@ def test_gallery_endpoint():
         print(f"❌ FAILED: Exception occurred - {str(e)}")
         return False
 
+def test_gallery_photos_endpoint():
+    """Test GET /api/gallery/photos?category=Portraits endpoint"""
+    print("\n=== Testing GET /api/gallery/photos?category=Portraits ===")
+    
+    try:
+        response = requests.get(f"{API_BASE}/gallery/photos?category=Portraits", timeout=10)
+        print(f"Status Code: {response.status_code}")
+        
+        if response.status_code != 200:
+            print(f"❌ FAILED: Expected 200, got {response.status_code}")
+            print(f"Response: {response.text}")
+            return False
+            
+        data = response.json()
+        print(f"Number of photos returned: {len(data)}")
+        
+        # Verify it's a list
+        if not isinstance(data, list):
+            print(f"❌ FAILED: Expected list, got {type(data)}")
+            return False
+        
+        # Verify it has at least 3 items
+        if len(data) < 3:
+            print(f"❌ FAILED: Expected at least 3 items, got {len(data)}")
+            return False
+        
+        # Verify each item has required fields: id, url, w, h, category=Portraits
+        required_fields = ['id', 'url', 'w', 'h', 'category']
+        for i, photo in enumerate(data):
+            for field in required_fields:
+                if field not in photo:
+                    print(f"❌ FAILED: Photo {i} missing field '{field}'")
+                    return False
+            
+            # Verify category is "Portraits"
+            if photo['category'] != 'Portraits':
+                print(f"❌ FAILED: Photo {i} has category '{photo['category']}', expected 'Portraits'")
+                return False
+            
+            # Verify w and h are integers
+            if not isinstance(photo['w'], int) or not isinstance(photo['h'], int):
+                print(f"❌ FAILED: Photo {i} w or h is not an integer")
+                return False
+            
+            # Verify url is a string and looks like a URL
+            if not isinstance(photo['url'], str) or not photo['url'].startswith('http'):
+                print(f"❌ FAILED: Photo {i} url is not a valid URL string")
+                return False
+        
+        print(f"✅ PASSED: Gallery photos endpoint working correctly - returned {len(data)} portraits")
+        return True
+        
+    except Exception as e:
+        print(f"❌ FAILED: Exception occurred - {str(e)}")
+        return False
+
 def test_contact_endpoint():
     """Test POST /api/contact endpoint"""
     print("\n=== Testing POST /api/contact ===")
