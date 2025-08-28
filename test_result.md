@@ -123,7 +123,7 @@ backend:
 frontend:
   - task: Replace mocks with API integration
     implemented: true
-    working: NA
+    working: true
     file: "/app/frontend/src/pages/Home.jsx"
     stuck_count: 0
     priority: high
