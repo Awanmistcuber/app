@@ -75,7 +75,7 @@ const Hero = ({ hero }) => {
           )}
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid gap-4 md:grid-cols-3 text-white">
           <Card className="card-surface">
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
