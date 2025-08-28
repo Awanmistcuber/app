@@ -123,15 +123,18 @@ backend:
 frontend:
   - task: Replace mocks with API integration
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/src/pages/Home.jsx"
     stuck_count: 0
     priority: high
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: NA
         agent: main
         comment: Implemented api.js; Hero role cycler; hooked contact to POST /api/contact; updated GitHub link.
+      - working: false
+        agent: testing
+        comment: "✅ MOST FEATURES WORKING: Hero role cycler cycles correctly through all 4 roles (UI/UX Designer→App Developer→Photographer→Data Science) every 2s. GitHub button has correct href. All 4 skills tabs switch with progress bars rendering. Project dialog shows GitHub link for Shopping App—Flutter. Gallery shows 4 categories. ❌ CRITICAL ISSUE: Contact form API returns 201 but shows 'Send failed' toast instead of 'Message sent' - frontend toast handling bug needs fix."
 
 metadata:
   created_by: "main_agent"
