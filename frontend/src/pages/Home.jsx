@@ -9,7 +9,7 @@ import { Textarea } from "../components/ui/textarea.jsx";
 import { useToast } from "../hooks/use-toast.js";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../components/ui/dialog.jsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select.jsx";
-import { ChevronRight, ArrowDown, ImageIcon, Cpu, PenTool, Camera, X } from "lucide-react";
+import { ChevronRight, ArrowDown, ImageIcon, Cpu, PenTool, Camera } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const SectionTitle = ({ title, subtitle }) => (
