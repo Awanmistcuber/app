@@ -119,6 +119,9 @@ backend:
       - working: true
         agent: testing
         comment: "✅ ALL BACKEND TESTS PASSED! Verified: 1) GET /api/hero returns hero with correct roles array [UI/UX Designer, App Developer, Photographer, Data Science] 2) GET /api/skills returns 4 categories with keys flutter, uiux, ml, photo and numeric levels 3) GET /api/projects returns 4 items with expected IDs including shopping-flutter with github link 4) GET /api/gallery returns 4 items with categories Portraits, Events, Animals, Materialistic 5) POST /api/contact returns 201 with id and createdAt. All endpoints working correctly via https://code-design-lens.preview.emergentagent.com/api"
+      - working: true
+        agent: testing
+        comment: "✅ COMPREHENSIVE BACKEND SMOKE TESTS COMPLETED! Updated backend_test.py to include GET /api/gallery/photos?category=Portraits test. All 6 tests passed: 1) Hero endpoint returns correct roles array 2) Skills endpoint returns 4 categories with numeric levels 3) Projects endpoint returns 4 items with shopping-flutter github link 4) Gallery endpoint returns 4 categories 5) NEW: Gallery photos endpoint returns 5 portraits with required fields (id, url, w, h, category=Portraits) - exceeds minimum requirement of 3 items 6) Contact endpoint returns 201 with id and createdAt. All backend APIs fully functional."
 
 frontend:
   - task: Replace mocks with API integration
