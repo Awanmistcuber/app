@@ -7,7 +7,7 @@ import { Progress } from "../components/ui/progress.jsx";
 import { Input } from "../components/ui/input.jsx";
 import { Textarea } from "../components/ui/textarea.jsx";
 import { useToast } from "../hooks/use-toast.js";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "../components/ui/dialog.jsx";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../components/ui/dialog.jsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select.jsx";
 import { ChevronRight, ArrowDown, ImageIcon, Cpu, PenTool, Camera, X } from "lucide-react";
 import { Link } from "react-router-dom";
