@@ -234,10 +234,15 @@ const Contact = () => {
     const form = new FormData(e.currentTarget);
     const payload = Object.fromEntries(form.entries());
     try {
-      await api.postContact(payload);
-      toast({ title: "Message sent", description: "Thanks! I'll get back to you soon." });
-      e.currentTarget.reset();
+      const res = await api.postContact(payload);
+      if (res && res.id) {
+        toast({ title: "Message sent", description: "Thanks! I'll get back to you soon." });
+        e.currentTarget.reset();
+      } else {
+        toast({ title: "Send failed", description: "Unexpected response.", variant: "destructive" });
+      }
     } catch (err) {
+      console.error("Contact error", err?.response?.data || err?.message);
       toast({ title: "Send failed", description: "Please try again.", variant: "destructive" });
     }
   };
