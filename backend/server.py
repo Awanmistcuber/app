@@ -16,14 +16,10 @@ load_dotenv(ROOT_DIR / '.env')
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
-# Keep existing env var usage
 DB_NAME = os.environ.get('DB_NAME', 'appdb')
 db = client[DB_NAME]
 
-# Create the main app without a prefix
 app = FastAPI()
-
-# Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
 # ------------------- Existing demo endpoints -------------------
@@ -89,6 +85,13 @@ class GalleryItem(BaseModel):
     id: str
     title: str
     tone: str
+    category: str
+
+class GalleryPhoto(BaseModel):
+    id: str
+    url: str
+    w: int
+    h: int
     category: str
 
 class ContactCreate(BaseModel):
@@ -204,6 +207,15 @@ DEFAULT_GALLERY: List[GalleryItem] = [
     GalleryItem(id="g4", title="Materialistic", tone="#303030", category="Materialistic"),
 ]
 
+# Free image URLs (royalty-free Unsplash) for seed only
+DEFAULT_PHOTOS: List[GalleryPhoto] = [
+    GalleryPhoto(id="p1", url="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=1200&auto=format&fit=crop", w=1200, h=1600, category="Portraits"),
+    GalleryPhoto(id="p2", url="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop", w=1200, h=1500, category="Portraits"),
+    GalleryPhoto(id="p3", url="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop", w=1400, h=934, category="Portraits"),
+    GalleryPhoto(id="p4", url="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1300&auto=format&fit=crop", w=1300, h=1950, category="Portraits"),
+    GalleryPhoto(id="p5", url="https://images.unsplash.com/photo-1520476891793-5d51e5f1a2c2?q=80&w=1400&auto=format&fit=crop", w=1400, h=933, category="Portraits"),
+]
+
 async def ensure_seed():
     if await db.hero.count_documents({}) == 0:
         await db.hero.insert_one(DEFAULT_HERO.model_dump())
@@ -213,6 +225,8 @@ async def ensure_seed():
         await db.projects.insert_many([p.model_dump() for p in DEFAULT_PROJECTS])
     if await db.gallery.count_documents({}) == 0:
         await db.gallery.insert_many([g.model_dump() for g in DEFAULT_GALLERY])
+    if await db.gallery_photos.count_documents({}) == 0:
+        await db.gallery_photos.insert_many([ph.model_dump() for ph in DEFAULT_PHOTOS])
 
 # ------------------- Portfolio Endpoints -------------------
 @api_router.get("/hero", response_model=Hero)
@@ -241,13 +255,19 @@ async def get_gallery():
     docs = await db.gallery.find().to_list(200)
     return [GalleryItem(**d) for d in docs]
 
+@api_router.get("/gallery/photos", response_model=List[GalleryPhoto])
+async def get_gallery_photos(category: Optional[str] = None):
+    await ensure_seed()
+    query = {"category": category} if category else {}
+    docs = await db.gallery_photos.find(query).to_list(500)
+    return [GalleryPhoto(**d) for d in docs]
+
 @api_router.post("/contact", response_model=Contact, status_code=201)
 async def create_contact(input: ContactCreate):
     contact = Contact(**input.model_dump())
     _ = await db.contacts.insert_one(contact.model_dump())
     return contact
 
-# Include the router in the main app
 app.include_router(api_router)
 
 app.add_middleware(
@@ -258,7 +278,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'

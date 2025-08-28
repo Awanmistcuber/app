@@ -16,13 +16,11 @@
   --color-mid-green: #78d692;
 }
 
-/* Public fonts: IBM Plex family for a modern technical + design vibe */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 body { font-family: 'IBM Plex Sans', -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
 .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
 
-/***** Bigfish-inspired atoms *****/
 .service-button {
   background: var(--color-mid-purple);
   color: var(--color-black);
@@ -61,17 +59,25 @@ body { font-family: 'IBM Plex Sans', -apple-system, Segoe UI, Roboto, Helvetica,
   position: relative;
   overflow: hidden;
   transition: transform 150ms ease, box-shadow 150ms ease;
+  color: #0b0b0c; /* ensure text not bright */
 }
 .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-.project-card .title { font-weight: 600; }
-.project-card .summary { opacity: 0.75; }
+.project-card .title { font-weight: 600; color: #0b0b0c; }
+.project-card .summary { color: rgba(11,11,12,0.75); }
+.project-card .badge-pill { background: rgba(0,0,0,0.12); color: #0b0b0c; }
 
-.hero {
-  background: var(--color-black);
-  color: var(--color-white);
+.hero { background: var(--color-black); color: var(--color-white); position: relative; overflow: hidden; }
+.hero .typing { color: var(--color-mid-pink); }
+.hero .typing-caret { color: var(--color-mid-purple); }
+
+/* Animated blur background (subtle, readable) */
+.hero-bg {
+  position: absolute; inset: -10% -10% auto -10%; height: 60vh; filter: blur(50px); opacity: 0.35; pointer-events: none;
+  background: radial-gradient(60% 60% at 30% 50%, #d987ff 0%, transparent 60%),
+              radial-gradient(40% 40% at 70% 50%, #ff84e4 0%, transparent 60%);
+  animation: floaty 12s ease-in-out infinite alternate;
 }
-.hero-accent { color: var(--color-mid-pink); }
-.hero-accent-2 { color: var(--color-mid-purple); }
+@keyframes floaty { from { transform: translateY(-10px); } to { transform: translateY(10px); } }
 
 .section-title { font-weight: 700; letter-spacing: -0.01em; }
 .section-sub { color: var(--color-dark-grey); }
@@ -80,7 +86,5 @@ body { font-family: 'IBM Plex Sans', -apple-system, Segoe UI, Roboto, Helvetica,
 .nav-link:hover { opacity: 1; text-decoration: underline; }
 
 .card-surface { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
-
 .badge-pill { border-radius: 9999px; padding: 0.25rem 0.625rem; font-size: 0.75rem; }
-
 .footer { color: #bdbdbd; }

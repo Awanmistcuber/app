@@ -7,5 +7,6 @@ export const api = {
   getSkills: () => axios.get(`${BASE}/skills`).then(r => r.data),
   getProjects: () => axios.get(`${BASE}/projects`).then(r => r.data),
   getGallery: () => axios.get(`${BASE}/gallery`).then(r => r.data),
+  getGalleryPhotos: (category) => axios.get(`${BASE}/gallery/photos`, { params: { category } }).then(r => r.data),
   postContact: (payload) => axios.post(`${BASE}/contact`, payload).then(r => r.data),
 };
