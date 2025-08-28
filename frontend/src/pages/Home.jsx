@@ -262,12 +262,18 @@ const Contact = () => {
             </div>
             <div className="md:col-span-2 flex items-center gap-3">
               <label className="text-sm text-white/70">Interest</label>
-              <select name="interest" className="bg-white/5 border border-white/10 rounded-md px-2 py-2 text-sm">
-                <option>Flutter</option>
-                <option>UI/UX</option>
-                <option>ML/DL</option>
-                <option>Photography</option>
-              </select>
+              <Select name="interest" onValueChange={(val)=>{const el=document.querySelector('input[name=interest]'); if(el) el.value = val;}}>
+                <SelectTrigger className="bg-white/5 border-white/10 text-white">
+                  <SelectValue placeholder="Choose interest" />
+                </SelectTrigger>
+                <SelectContent className="bg-black border-white/10 text-white">
+                  <SelectItem value="Flutter">Flutter</SelectItem>
+                  <SelectItem value="UI/UX">UI/UX</SelectItem>
+                  <SelectItem value="ML/DL">ML/DL</SelectItem>
+                  <SelectItem value="Photography">Photography</SelectItem>
+                </SelectContent>
+                <input type="hidden" name="interest" />
+              </Select>
             </div>
             <div className="md:col-span-2">
               <Button type="submit" className="bg-white text-black hover:bg-white/90">Send message</Button>
