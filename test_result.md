@@ -144,8 +144,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Backend API smoke: GET /api/hero, /skills, /projects, /gallery; POST /contact"
-    - "Frontend flow: hero role animation, tabs switch, project dialog open/close, contact submit toast"
+    - "Backend API smoke: GET /api/hero, /skills, /projects, /gallery, /gallery/photos?category=Portraits; POST /contact"
+    - "Frontend flow: typewriter hero, blur bg visibility, skills gradient bars with labels & percentages aligned, project dialog close icon visible, interest dropdown under message, portraits category opens masonry gallery page and images load from API"
+
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
