@@ -101,3 +101,49 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: Build a portfolio website for a Flutter Developer + UI/UX Designer with ML/DL and Photography.
+
+backend:
+  - task: Create portfolio APIs (hero, skills, projects, gallery, contact)
+    implemented: true
+    working: NA
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: high
+    needs_retesting: true
+    status_history:
+      - working: NA
+        agent: main
+        comment: Implemented endpoints with seed-on-first-request and Mongo models; retained /api/ root and status checks.
+
+frontend:
+  - task: Replace mocks with API integration
+    implemented: true
+    working: NA
+    file: "/app/frontend/src/pages/Home.jsx"
+    stuck_count: 0
+    priority: high
+    needs_retesting: true
+    status_history:
+      - working: NA
+        agent: main
+        comment: Implemented api.js; Hero role cycler; hooked contact to POST /api/contact; updated GitHub link.
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Backend API smoke: GET /api/hero, /skills, /projects, /gallery; POST /contact"
+    - "Frontend flow: hero role animation, tabs switch, project dialog open/close, contact submit toast"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: main
+    message: "Please run backend tests first per test_plan, then I will ask to run frontend tests as requested by user."
