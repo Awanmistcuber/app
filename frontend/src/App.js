@@ -4,7 +4,7 @@ import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
-import { Toaster } from "./components/ui/sonner.jsx";
+import { Toaster } from "./components/ui/toaster.jsx";
 
 function App() {
   return (
