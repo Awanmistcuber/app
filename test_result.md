@@ -107,15 +107,18 @@ user_problem_statement: Build a portfolio website for a Flutter Developer + UI/U
 backend:
   - task: Create portfolio APIs (hero, skills, projects, gallery, contact)
     implemented: true
-    working: NA
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: high
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: NA
         agent: main
         comment: Implemented endpoints with seed-on-first-request and Mongo models; retained /api/ root and status checks.
+      - working: true
+        agent: testing
+        comment: "✅ ALL BACKEND TESTS PASSED! Verified: 1) GET /api/hero returns hero with correct roles array [UI/UX Designer, App Developer, Photographer, Data Science] 2) GET /api/skills returns 4 categories with keys flutter, uiux, ml, photo and numeric levels 3) GET /api/projects returns 4 items with expected IDs including shopping-flutter with github link 4) GET /api/gallery returns 4 items with categories Portraits, Events, Animals, Materialistic 5) POST /api/contact returns 201 with id and createdAt. All endpoints working correctly via https://code-design-lens.preview.emergentagent.com/api"
 
 frontend:
   - task: Replace mocks with API integration
