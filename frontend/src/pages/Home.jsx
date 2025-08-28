@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { HERO, SKILLS, PROJECTS, GALLERY } from "../mock/mock";
+import { api } from "../lib/api";
 import { Button } from "../components/ui/button.jsx";
 import { Card, CardContent } from "../components/ui/card.jsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs.jsx";
@@ -11,9 +10,6 @@ import { useToast } from "../hooks/use-toast.js";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../components/ui/dialog.jsx";
 import { ChevronRight, ArrowDown, ImageIcon, Cpu, PenTool, Camera } from "lucide-react";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
 const SectionTitle = ({ title, subtitle }) => (
   <div className="mb-6">
     <h2 className="section-title text-2xl md:text-3xl">{title}</h2>
@@ -21,20 +17,39 @@ const SectionTitle = ({ title, subtitle }) => (
   </div>
 );
 
-const Hero = () => (
+const RoleCycler = ({ roles = [] }) => {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (!roles.length) return;
+    const t = setInterval(() => setIdx((p) => (p + 1) % roles.length), 2000);
+    return () => clearInterval(t);
+  }, [roles]);
+  return (
+    <span className="inline-block align-baseline transition-opacity duration-300 will-change-auto" key={idx}>
+      <span className="hero-accent"> · {roles[idx]} </span>
+    </span>
+  );
+};
+
+const Hero = ({ hero }) => (
   <section className="hero">
     <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
       <p className="mono tracking-widest uppercase text-xs text-white/60">Portfolio</p>
       <h1 className="mt-3 text-4xl md:text-6xl font-extrabold">
-        {HERO.name} <span className="hero-accent">· Flutter</span> <span className="hero-accent-2">· Design</span>
+        {hero?.name}
+        {hero?.roles?.length ? <RoleCycler roles={hero.roles} /> : <span className="hero-accent"> · Flutter</span>}
       </h1>
-      <p className="mt-3 text-white/80 max-w-2xl">{HERO.tagline}</p>
+      <p className="mt-3 text-white/80 max-w-2xl">{hero?.tagline}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <a href={`#${HERO.ctaPrimary.target}`} className="cta-button">{HERO.ctaPrimary.label}</a>
-        <a href={`#${HERO.ctaSecondary.target}`} className="cta-button" style={{ borderColor: "#2a2a2b", background: "#111113" }}>
-          {HERO.ctaSecondary.label}
-        </a>
+        {hero?.ctaPrimary && (
+          <a href={`#${hero.ctaPrimary.target}`} className="cta-button">{hero.ctaPrimary.label}</a>
+        )}
+        {hero?.ctaSecondary && (
+          <a href={`#${hero.ctaSecondary.target}`} className="cta-button" style={{ borderColor: "#2a2a2b", background: "#111113" }}>
+            {hero.ctaSecondary.label}
+          </a>
+        )}
       </div>
 
       <div className="mt-14 grid gap-4 md:grid-cols-3">
@@ -104,18 +119,18 @@ const About = () => (
   </section>
 );
 
-const Skills = () => (
+const Skills = ({ skills = [] }) => (
   <section id="skills" className="mx-auto max-w-6xl px-4 py-16">
     <SectionTitle title="Skills" subtitle="Core stacks and strengths" />
-    <Tabs defaultValue="flutter" className="w-full">
+    <Tabs defaultValue={(skills[0]?.key) || "flutter"} className="w-full">
       <TabsList className="bg-white/5">
-        {SKILLS.map((s) => (
+        {skills.map((s) => (
           <TabsTrigger key={s.key} value={s.key} className="data-[state=active]:bg-white/10">
             {s.title}
           </TabsTrigger>
         ))}
       </TabsList>
-      {SKILLS.map((s) => (
+      {skills.map((s) => (
         <TabsContent key={s.key} value={s.key} className="mt-6">
           <div className="grid gap-6 md:grid-cols-2">
             <Card className="card-surface">
@@ -145,11 +160,11 @@ const Skills = () => (
   </section>
 );
 
-const Projects = () => (
+const Projects = ({ projects = [] }) => (
   <section id="projects" className="mx-auto max-w-6xl px-4 py-16">
-    <SectionTitle title="Projects" subtitle="A mix of apps, design, and ML" />
+    <SectionTitle title="Projects" subtitle="Must-showcase and more" />
     <div className="grid gap-6 md:grid-cols-2">
-      {PROJECTS.map((p) => (
+      {projects.map((p) => (
         <Dialog key={p.id}>
           <DialogTrigger asChild>
             <button className="project-card text-left" style={{ background: p.color }}>
@@ -182,6 +197,12 @@ const Projects = () => (
                     <span key={t} className="service-button">{t}</span>
                   ))}
                 </div>
+                {p.links?.github && (
+                  <a href={p.links.github} target="_blank" rel="noreferrer" className="mt-4 inline-flex cta-button">GitHub</a>
+                )}
+                {p.links?.live && (
+                  <a href={p.links.live} target="_blank" rel="noreferrer" className="mt-4 inline-flex cta-button" style={{ marginLeft: 8 }}>Live</a>
+                )}
               </div>
             </div>
           </DialogContent>
@@ -191,11 +212,11 @@ const Projects = () => (
   </section>
 );
 
-const Gallery = () => (
+const Gallery = ({ items = [] }) => (
   <section id="gallery" className="mx-auto max-w-6xl px-4 py-16">
-    <SectionTitle title="Gallery" subtitle="Photography moods (placeholders)" />
-    <div className="grid gap-4 grid-cols-2 md:grid-cols-3">
-      {GALLERY.map((g) => (
+    <SectionTitle title="Gallery" subtitle="Photography categories" />
+    <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
+      {items.map((g) => (
         <div key={g.id} className="rounded-lg aspect-[4/3] relative overflow-hidden" style={{ background: g.tone }}>
           <div className="absolute inset-0" style={{ background: "radial-gradient(transparent, rgba(0,0,0,0.35))" }} />
           <span className="absolute left-3 bottom-3 text-sm text-white/80">{g.title}</span>
@@ -207,20 +228,16 @@ const Gallery = () => (
 
 const Contact = () => {
   const { toast } = useToast();
-
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const payload = Object.fromEntries(form.entries());
     try {
-      const key = "contactSubmissions";
-      const prev = JSON.parse(localStorage.getItem(key) || "[]");
-      prev.push({ ...payload, createdAt: new Date().toISOString() });
-      localStorage.setItem(key, JSON.stringify(prev));
-      toast({ title: "Message saved (mock)", description: "I will wire this to the backend after your review." });
+      await api.postContact(payload);
+      toast({ title: "Message sent", description: "Thanks! I'll get back to you soon." });
       e.currentTarget.reset();
     } catch (err) {
-      toast({ title: "Save failed", description: "Please try again.", variant: "destructive" });
+      toast({ title: "Send failed", description: "Please try again.", variant: "destructive" });
     }
   };
 
@@ -262,26 +279,35 @@ const Contact = () => {
 };
 
 export default function Home() {
+  const [hero, setHero] = useState(null);
+  const [skills, setSkills] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [gallery, setGallery] = useState([]);
+
   useEffect(() => {
-    // Optional backend ping (no hardcoded URL). Safe even if backend is down.
-    const hello = async () => {
+    const load = async () => {
       try {
-        const res = await axios.get(`${API}/`);
-        console.log(res.data.message);
+        const [h, s, p, g] = await Promise.all([
+          api.getHero(),
+          api.getSkills(),
+          api.getProjects(),
+          api.getGallery(),
+        ]);
+        setHero(h); setSkills(s); setProjects(p); setGallery(g);
       } catch (e) {
-        console.log("Backend not reachable yet (okay for mock stage)");
+        console.log("API unreachable; UI will render partial if any");
       }
     };
-    hello();
+    load();
   }, []);
 
   return (
     <>
-      <Hero />
+      <Hero hero={hero} />
       <About />
-      <Skills />
-      <Projects />
-      <Gallery />
+      <Skills skills={skills} />
+      <Projects projects={projects} />
+      <Gallery items={gallery} />
       <Contact />
     </>
   );
