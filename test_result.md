@@ -155,3 +155,5 @@ agent_communication:
     message: "Please run backend tests first per test_plan, then I will ask to run frontend tests as requested by user."
   - agent: testing
     message: "✅ Backend smoke tests completed successfully! All 5 portfolio APIs working correctly: GET /api/hero (roles array verified), GET /api/skills (4 categories with numeric levels), GET /api/projects (4 items with shopping-flutter github link), GET /api/gallery (4 categories), POST /api/contact (201 response with id/createdAt). Created comprehensive backend_test.py for future testing. Ready for frontend testing when requested."
+  - agent: testing
+    message: "✅ FRONTEND E2E TESTS COMPLETED: Most features working perfectly - hero role cycler, GitHub button, skills tabs, project dialogs, gallery grid all functional. ❌ CRITICAL ISSUE FOUND: Contact form API returns 201 success but frontend shows 'Send failed' toast instead of 'Message sent'. This is a frontend toast handling bug that needs immediate fix. All other requested functionality verified working."
