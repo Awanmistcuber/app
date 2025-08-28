@@ -50,7 +50,7 @@ const useTypewriter = (words = [], speed = 120, pause = 1400) => {
 
 const Hero = ({ hero }) => {
   const words = useMemo(() => hero?.roles || [], [hero]);
-  const typed = useTypewriter(words, 70, 900);
+  const typed = useTypewriter(words, 120, 1400);
   return (
     <section className="hero">
       <div className="hero-bg" />
