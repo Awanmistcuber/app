@@ -1,0 +1,86 @@
+:root {
+  --color-black: #0b0b0c;
+  --color-white: #ffffff;
+  --color-dark-grey: #717171;
+  --color-mid-grey: #aaaaaa;
+  --color-grey: #b6cbcb;
+  --color-dark-blue: #1f47e6;
+  --color-mid-blue: #88a2ff;
+  --color-light-blue: #b7fbff;
+  --color-mid-pink: #ff84e4; /* Accent */
+  --color-light-pink: #ffd1e7;
+  --color-mid-purple: #d987ff; /* Accent */
+  --color-mid-yellow: #ffe03d;
+  --color-light-yellow: #f6fd87;
+  --color-dark-green: #a1a500;
+  --color-mid-green: #78d692;
+}
+
+/* Public fonts: IBM Plex family for a modern technical + design vibe */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+body { font-family: 'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+/***** Bigfish-inspired atoms *****/
+.service-button {
+  background: var(--color-mid-purple);
+  color: var(--color-black);
+  border: 1px solid var(--color-mid-purple);
+  border-radius: 9999px;
+  padding: 0.25rem 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.0875em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.service-button:hover { filter: brightness(0.95); }
+.service-button.pink { background: var(--color-mid-pink); border-color: var(--color-mid-pink); }
+.service-button.blue { background: var(--color-mid-blue); border-color: var(--color-mid-blue); }
+
+.cta-button {
+  background: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid #1a1a1a;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.0875em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, transform 80ms ease;
+}
+.cta-button:hover { background: #111113; }
+.cta-button:active { transform: scale(0.98); }
+
+.project-card {
+  border-radius: 12px;
+  padding: 1.25rem;
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+.project-card .title { font-weight: 600; }
+.project-card .summary { opacity: 0.75; }
+
+.hero {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.hero-accent { color: var(--color-mid-pink); }
+.hero-accent-2 { color: var(--color-mid-purple); }
+
+.section-title { font-weight: 700; letter-spacing: -0.01em; }
+.section-sub { color: var(--color-dark-grey); }
+
+.nav-link { color: var(--color-white); opacity: 0.8; text-decoration: none; }
+.nav-link:hover { opacity: 1; text-decoration: underline; }
+
+.card-surface { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+
+.badge-pill { border-radius: 9999px; padding: 0.25rem 0.625rem; font-size: 0.75rem; }
+
+.footer { color: #bdbdbd; }
