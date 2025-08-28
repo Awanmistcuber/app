@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { HERO, SKILLS, PROJECTS, GALLERY } from "../mock/mock";
 import { Button } from "../components/ui/button.jsx";
