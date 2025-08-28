@@ -19,7 +19,7 @@ const SectionTitle = ({ title, subtitle }) => (
   </div>
 );
 
-const useTypewriter = (words = [], speed = 80, pause = 800) => {
+const useTypewriter = (words = [], speed = 120, pause = 1400) => {
   const [index, setIndex] = useState(0);
   const [sub, setSub] = useState(0);
   const [dir, setDir] = useState(1); // 1 typing, -1 deleting
