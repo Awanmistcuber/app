@@ -307,6 +307,7 @@ def run_all_tests():
         test_skills_endpoint,
         test_projects_endpoint,
         test_gallery_endpoint,
+        test_gallery_photos_endpoint,  # New test added
         test_contact_endpoint
     ]
     
